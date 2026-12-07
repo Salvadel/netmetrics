@@ -9,8 +9,8 @@ import subprocess
 import sys
 import threading
 
-app = Path(__file__).resolve().parent
-sys.path.insert(0, str(app))
+repo_root = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(repo_root / 'src'))
 from netmetrics import write_csv, VERSION
 from netmetrics_gui import run_batch, trial_plan
 
@@ -21,7 +21,7 @@ evidence.mkdir(parents=True, exist_ok=False)
 raw = evidence / 'loopback_results.csv'
 log = []
 summary = {
-    'version': VERSION, 'scope': 'IPv4 loopback, one macOS host',
+    'version': VERSION, 'scope': f'IPv4 loopback, {platform.system()} host',
     'measured_utc': datetime.now(timezone.utc).isoformat(),
     'system': platform.platform(), 'python': platform.python_version(),
     'duration_s': 1, 'payload_bytes': 1024, 'rtt_probes_per_trial': 10,
@@ -50,7 +50,8 @@ for rate in (0.5, 1.0):
             'udp_loss_percent': [r['udp_loss_percent'] for r in group] if protocol=='UDP' else None,
         })
 (evidence/'cli_output.txt').write_text('Measurement runner output (JSON, one trial per line)\n'+'\n'.join(log)+'\n')
-suite = subprocess.run([sys.executable, '-m', 'unittest', 'discover', '-s', 'tests', '-v'], cwd=app,
+env = dict(__import__('os').environ, PYTHONPATH=str(repo_root / 'src'))
+suite = subprocess.run([sys.executable, '-m', 'unittest', 'discover', '-s', 'tests', '-v'], cwd=repo_root, env=env,
                        capture_output=True, text=True)
 (evidence/'automated_tests.txt').write_text(suite.stdout + suite.stderr)
 print(suite.stdout + suite.stderr)

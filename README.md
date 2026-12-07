@@ -140,9 +140,9 @@ Recorded test output: [Windows](results/loopback/automated_tests.txt) and [macOS
 
 ### Experiment scripts
 
-- [Loopback runner](experiments/measure_loopback.py): currently assumes the original flat application layout (source files and `tests/` beside the runner). It needs path updates for direct execution from this repository. It also hard-codes a macOS scope label; update that label for other platforms before recording new results.
-- [UDP omission runner](experiments/udp_loss/measure_udp_loss.py): uses the old application import path. Setting `PYTHONPATH` to the absolute `src/` directory allows the application import. It writes output beside the script; run a copy to preserve existing files.
-- [Virtual network runner](experiments/virtual_network/experiment.py): requires Linux with user/network namespace support, virtual Ethernet, raw AF_PACKET sockets, `ip`, `nsenter`, and `unshare`. It accepts the application source directory as an argument. See the [experiment notes](experiments/virtual_network/README.txt) for details (some paths refer to the original project layout).
+- [Loopback runner](experiments/measure_loopback.py): runs the loopback comparison and automated tests against `src/` and writes results to `--output-dir`.
+- [UDP omission runner](experiments/udp_loss/measure_udp_loss.py): imports from `src/` directly and writes output beside the script; run a copy to preserve archived files.
+- [Virtual network runner](experiments/virtual_network/experiment.py): requires Linux with user/network namespace support, virtual Ethernet, raw AF_PACKET sockets, `ip`, `nsenter`, and `unshare`. It accepts the application source directory as an argument. See the [experiment notes](experiments/virtual_network/README.md) for details (some paths refer to the original project layout).
 
 For the virtual experiment, run from the repository root on a compatible Linux host:
 

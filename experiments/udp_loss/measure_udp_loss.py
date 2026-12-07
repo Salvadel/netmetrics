@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from unittest.mock import patch
 
 # Ensure Application directory is in sys.path
-app_path = Path(__file__).resolve().parents[2] / 'Application' / 'CPSC 462 Application'
+app_path = Path(__file__).resolve().parents[2] / 'src'
 if app_path.exists() and str(app_path) not in sys.path:
     sys.path.insert(0, str(app_path))
 
